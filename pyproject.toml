@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "backtest-vs-live"
+version = "0.1.0"
+description = "Find out why live trading does not match the backtest: pair the trades and split the P&L gap into missed trades, extra trades, size, entry price, exit price and costs. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Viprasol Tech Private Limited", email = "support@viprasol.com" }]
+keywords = [
+    "backtesting",
+    "live-trading",
+    "reconciliation",
+    "slippage",
+    "pnl-attribution",
+    "quant",
+    "trading",
+    "algorithmic-trading",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5,<0.16",
+    "mypy>=1.10",
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Viprasol-Tech/backtest-vs-live"
+Repository = "https://github.com/Viprasol-Tech/backtest-vs-live"
+Issues = "https://github.com/Viprasol-Tech/backtest-vs-live/issues"
+Website = "https://viprasol.com"
+
+[project.scripts]
+backtest-vs-live = "backtest_vs_live.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backtest_vs_live"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
